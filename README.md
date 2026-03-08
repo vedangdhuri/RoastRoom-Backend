@@ -1,83 +1,83 @@
-# ⚙️ RoastRoom - Backend
+<div align="center">
+  <img src="logo.png" alt="RoastRoom Logo" width="200" />
+  <h1>⚙️ RoastRoom - Server</h1>
+  <p><strong>The high-availability engine powering the global roast arena.</strong></p>
 
-Welcome to the **RoastRoom Backend**! This is the core engine for RoastRoom, handles real-time debates, user management, AI-powered roast assistance, and more.
+[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express.js](https://img.shields.io/badge/Express.js-4.0-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Latest-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![OpenAI](https://img.shields.io/badge/OpenAI-API-412991?style=for-the-badge&logo=openai&logoColor=white)](https://openai.com/)
+[![Socket.io](https://img.shields.io/badge/Socket.io-4.0-010101?style=for-the-badge&logo=socket.io&logoColor=white)](https://socket.io/)
 
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- **Node.js**: v18.0.0 or higher
-- **MongoDB**: A running instance (local or Cloud)
-- **OpenAI API Key**: For AI-powered roasting features
-
-### Installation
-
-1.  **Clone the repository**:
-
-    ```bash
-    git clone https://github.com/your-username/RoastRoom.git
-    cd RoastRoom/server
-    ```
-
-2.  **Install dependencies**:
-
-    ```bash
-    npm install
-    ```
-
-3.  **Configure environment variables**:
-    Create a `.env` file based on `.env.example`:
-
-    ```bash
-    cp .env.example .env
-    ```
-
-    Fill in your `MONGODB_URI`, `JWT_SECRET`, and `OPENAI_API_KEY`.
-
-4.  **Run the application**:
-    - **Production**: `npm start`
-    - **Development**: `npm run dev` (uses nodemon)
+</div>
 
 ---
 
-## 🛠️ Tech Stack
+## 🧠 Architectural Overview
 
-- **Runtime**: [Node.js](https://nodejs.org/)
-- **Framework**: [Express.js](https://expressjs.com/)
-- **Database**: [MongoDB](https://www.mongodb.com/) with [Mongoose](https://mongoosejs.com/)
-- **Real-time**: [Socket.io](https://socket.io/)
-- **Authentication**: [JWT](https://jwt.io/) & [Bcryptjs](https://github.com/dcodeIO/bcrypt.js)
-- **AI Integration**: [OpenAI SDK](https://github.com/openai/openai-node)
-- **Automation**: [Node-cron](https://github.com/node-cron/node-cron)
-- **Validation**: [Express Validator](https://express-validator.github.io/docs/)
-- **Security**: [Express Rate Limit](https://github.com/n67/express-rate-limit), [CORS](https://github.com/expressjs/cors)
+The **RoastRoom Server** is more than just a relay; it's a sophisticated orchestration layer that manages real-time socket sessions, AI interactions, and persistent player progression.
 
----
+### 🛡️ Key Pillars
 
-## 📁 Project Structure
-
-- `config/`: Database and environment configurations.
-- `controllers/`: Logic for handling API requests.
-- `models/`: Mongoose schemas for data structure.
-- `routes/`: Express route definitions.
-- `middleware/`: Authentication and error handling logic.
-- `services/`: Business logic and external integrations (e.g., OpenAI).
-- `sockets/`: Real-time communication handlers.
-- `utils/`: Helper functions and utilities.
+1. **Real-time Synchronization**: Handled via `Socket.io`, ensuring that every argument and roast is delivered with sub-100ms latency.
+2. **AI Intelligence**: Integrated with `OpenAI GPT-4o` to provide objective, high-granularity scoring (Logic, Humor, Creativity, Clarity).
+3. **Player Lifecycle**: Comprehensive XP and leveling systems that reward consistency and skill.
+4. **Safety First**: Automated profanity filtering using `bad-words` to keep the arena competitive but respectful.
 
 ---
 
-## ✨ Features
+## 🛠️ System Services
 
-- 🔐 **Secure Authentication**: JWT-based login and registration system.
-- 🗣️ **Real-time Arenas**: Live socket-based communication for debates and roasts.
-- 🤖 **AI Assistance**: OpenAI-powered roast suggestions and analysis.
-- 🧹 **Content Moderation**: Automated bad words filtering.
-- ⏱️ **Cron Jobs**: Scheduled tasks for system maintenance and updates.
-- 🛡️ **Rate Limiting**: Protection against brute-force and DDoS attacks.
+| Service                     | Responsibility                                                                |
+| :-------------------------- | :---------------------------------------------------------------------------- |
+| **`aiScoring.js`**          | Orchestrates OpenAI calls for multi-dimensional round scoring.                |
+| **`xpService.js`**          | Calculates and applies XP gains based on round performance and match results. |
+| **`leaderboardService.js`** | Manages global rankings and top-player aggregations.                          |
+| **`roomController.js`**     | Handles room lifecycle, turn management, and matchmaking.                     |
 
 ---
 
-Built with precision for the ultimate roast experience.
+## 🚀 Setup Guide
+
+### 🔧 Environmental Requirements
+
+Create a `.env` file in the root with:
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_signing_key
+OPENAI_API_KEY=your_openai_key
+FRONTEND_URL=http://localhost:3000
+```
+
+### 🔨 Installation
+
+1. **Install Dependencies**: `npm install`
+2. **Dev Mode**: `npm run dev` (uses nodemon for hot-reloading)
+3. **Production**: `npm start`
+
+---
+
+## 📁 Repository Structure
+
+- `sockets/` - WebSocket event handlers for real-time battle logic.
+- `services/` - Pure business logic isolated from controllers.
+- `models/` - Mongoose schemas (User, Room, MatchHistory).
+- `utils/` - Shared helpers for logging and data formatting.
+- `middleware/` - Auth guards and input validation.
+
+---
+
+## 🌟 Match Lifecycle
+
+1. **Initialization**: Players join a lobby and set a topic.
+2. **Battling**: Real-time turns with countdown timers.
+3. **Scoring**: Every round is scored by the AI Service.
+4. **Finalization**: Winner declared, XP distributed, and match saved to `MatchHistory`.
+
+---
+
+<div align="center">
+  <sub>Engineered for peak performance by the RoastRoom Team.</sub>
+</div>
