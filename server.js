@@ -21,8 +21,6 @@ const server = http.createServer(app);
 const allowedOrigins = [
   process.env.CLIENT_URL,
   "http://localhost:3000",
-  "http://localhost:3001",
-  "http://localhost:3002",
 ].filter(Boolean);
 
 // Socket.io setup
