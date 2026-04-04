@@ -45,6 +45,12 @@ const matchHistorySchema = new mongoose.Schema(
       userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
       username: String,
     },
+    crowdWinner: {
+      userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+      username: String,
+    },
+    totalReactions: { type: Number, default: 0 },
+    peoplesChamp: { type: Boolean, default: false },
   },
   { timestamps: true },
 );
