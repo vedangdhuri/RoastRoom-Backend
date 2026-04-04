@@ -7,6 +7,9 @@ const { clean, isProfane } = require("../utils/profanityFilter");
 // Per-room timer references
 const roomTimers = {};
 
+// Rate-limit map for spectator reactions { `${socketId}` -> lastReactionTimestamp }
+const reactionCooldowns = {};
+
 const ROUND_TIME = {
   debate: 60,
   roast: 30,
@@ -206,6 +209,98 @@ module.exports = (io) => {
       socket.to(roomId).emit("user-typing", { username, isTyping });
     });
 
+    // ─── SPECTATOR REACTION ─────────────────────────────────
+    socket.on(
+      "spectator-reaction",
+      async ({ roomId, type }) => {
+        try {
+          if (!type || typeof type !== 'string') return;
+          
+          // Rate-limit: max 1 reaction per 500ms per socket
+          const now = Date.now();
+          const key = socket.id;
+          if (reactionCooldowns[key] && now - reactionCooldowns[key] < 500) return;
+          reactionCooldowns[key] = now;
+
+          // Only persist aggregate counts for the standard types
+          const mainTypes = ["fire", "laugh", "skull", "tomato"];
+          if (mainTypes.includes(type)) {
+            await Room.findOneAndUpdate(
+              { roomId },
+              { $inc: { [`reactionCounts.${type}`]: 1 } },
+            );
+          }
+
+          // Broadcast the type (which might be an emoji string) to everyone
+          io.to(roomId).emit("reaction-broadcast", {
+            type,
+            username: socket.data.username || "Spectator",
+          });
+        } catch (err) {
+          console.error("spectator-reaction error:", err.message);
+        }
+      },
+    );
+
+    // ─── SPECTATOR VOTE ─────────────────────────────────────
+    socket.on(
+      "spectator-vote",
+      async ({ roomId, votedForId }) => {
+        try {
+          const room = await Room.findOne({ roomId });
+          if (!room) return;
+
+          const voterId = socket.data.userId;
+
+          // Only spectators can vote
+          const isSpectator = room.spectators.some(
+            (s) => s.userId?.toString() === voterId,
+          );
+          if (!isSpectator) {
+            socket.emit("error", { message: "Only spectators can vote" });
+            return;
+          }
+
+          // Prevent duplicate vote for same round
+          const currentRound = room.currentRound;
+          const alreadyVoted = room.crowdVotes.some(
+            (v) =>
+              v.voterId?.toString() === voterId &&
+              v.round === currentRound,
+          );
+          if (alreadyVoted) {
+            socket.emit("error", { message: "Already voted this round" });
+            return;
+          }
+
+          room.crowdVotes.push({
+            round: currentRound,
+            voterId,
+            votedForId,
+          });
+          await room.save();
+
+          // Count votes for this round
+          const roundVotes = room.crowdVotes.filter(
+            (v) => v.round === currentRound,
+          );
+          const voteTally = {};
+          roundVotes.forEach((v) => {
+            const key = v.votedForId.toString();
+            voteTally[key] = (voteTally[key] || 0) + 1;
+          });
+
+          io.to(roomId).emit("crowd-vote-update", {
+            round: currentRound,
+            voteTally,
+            totalVotes: roundVotes.length,
+          });
+        } catch (err) {
+          console.error("spectator-vote error:", err.message);
+        }
+      },
+    );
+
     // ─── NEXT ROUND ────────────────────────────────────────
     socket.on("next-round", async ({ roomId }) => {
       try {
@@ -253,6 +348,37 @@ module.exports = (io) => {
         );
         const winner = sorted[0];
 
+        // ── Calculate Crowd Winner ────────────────────────
+        let crowdWinner = null;
+        let peoplesChamp = false;
+        if (room.crowdVotes.length > 0) {
+          const voteTally = {};
+          room.crowdVotes.forEach((v) => {
+            const key = v.votedForId.toString();
+            voteTally[key] = (voteTally[key] || 0) + 1;
+          });
+          const crowdWinnerId = Object.entries(voteTally).sort(
+            (a, b) => b[1] - a[1],
+          )[0]?.[0];
+          if (crowdWinnerId) {
+            const crowdPlayer = room.players.find(
+              (p) => p.userId?.toString() === crowdWinnerId,
+            );
+            crowdWinner = {
+              userId: crowdWinnerId,
+              username: crowdPlayer?.username || "Unknown",
+            };
+            // People's Champ: crowd disagrees with AI
+            peoplesChamp = crowdWinnerId !== winner.userId;
+          }
+        }
+
+        const totalReactions =
+          (room.reactionCounts?.fire || 0) +
+          (room.reactionCounts?.laugh || 0) +
+          (room.reactionCounts?.skull || 0) +
+          (room.reactionCounts?.tomato || 0);
+
         // Update XP for each player and save match
         const finalScores = [];
         for (const ps of playerScores) {
@@ -283,11 +409,17 @@ module.exports = (io) => {
           })),
           finalScores,
           winner: { userId: winner.userId, username: winner.username },
+          crowdWinner,
+          totalReactions,
+          peoplesChamp,
         });
 
         io.to(roomId).emit("match-result", {
           winner,
           finalScores,
+          crowdWinner,
+          peoplesChamp,
+          totalReactions,
         });
       } catch (err) {
         console.error("game-over error:", err.message);

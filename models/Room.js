@@ -70,6 +70,19 @@ const roomSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
     },
+    crowdVotes: [
+      {
+        round: { type: Number, required: true },
+        voterId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+        votedForId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+      },
+    ],
+    reactionCounts: {
+      fire: { type: Number, default: 0 },
+      laugh: { type: Number, default: 0 },
+      skull: { type: Number, default: 0 },
+      tomato: { type: Number, default: 0 },
+    },
   },
   { timestamps: true },
 );
