@@ -214,22 +214,24 @@ module.exports = (io) => {
       "spectator-reaction",
       async ({ roomId, type }) => {
         try {
-          const validTypes = ["fire", "laugh", "skull", "tomato"];
-          if (!validTypes.includes(type)) return;
-
+          if (!type || typeof type !== 'string') return;
+          
           // Rate-limit: max 1 reaction per 500ms per socket
           const now = Date.now();
           const key = socket.id;
           if (reactionCooldowns[key] && now - reactionCooldowns[key] < 500) return;
           reactionCooldowns[key] = now;
 
-          // Persist aggregate count
-          await Room.findOneAndUpdate(
-            { roomId },
-            { $inc: { [`reactionCounts.${type}`]: 1 } },
-          );
+          // Only persist aggregate counts for the standard types
+          const mainTypes = ["fire", "laugh", "skull", "tomato"];
+          if (mainTypes.includes(type)) {
+            await Room.findOneAndUpdate(
+              { roomId },
+              { $inc: { [`reactionCounts.${type}`]: 1 } },
+            );
+          }
 
-          // Broadcast to entire room
+          // Broadcast the type (which might be an emoji string) to everyone
           io.to(roomId).emit("reaction-broadcast", {
             type,
             username: socket.data.username || "Spectator",

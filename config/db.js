@@ -4,7 +4,7 @@ require("dotenv").config();
 // Force IPv4 first to avoid the common Node.js 18+ DNS resolution issues
 dns.setDefaultResultOrder("ipv4first");
 // Explicitly set Google DNS to fix querySrv ECONNREFUSED issues on some networks natively in Node.js
-dns.setServers(['8.8.8.8', '8.8.4.4']);
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 const connectDB = async () => {
   mongoose
