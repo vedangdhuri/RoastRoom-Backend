@@ -1,0 +1,417 @@
+# Instincts generated from https://github.com/vedangdhuri/RoastRoom-Backend
+# Generated: 2026-04-04T15:07:14.239Z
+# Version: 2.0
+# NOTE: This file supplements (does not replace) any existing curated instincts.
+# High-confidence manually curated instincts should be preserved alongside these.
+
+---
+id: RoastRoom-Backend-commit-conventional
+trigger: "when writing a commit message"
+confidence: 0.85
+domain: git
+source: repo-analysis
+source_repo: https://github.com/vedangdhuri/RoastRoom-Backend
+---
+
+# RoastRoom Backend Commit Conventional
+
+## Action
+
+Use conventional commit format with prefixes: feat, fix, chore
+
+## Evidence
+
+- 5 commits analyzed
+- Detected conventional commit pattern
+- Examples: fix: robust database connection and environment configuration, feat: update Room and MatchHistory models for spectator/voting data
+
+---
+id: RoastRoom-Backend-commit-length
+trigger: "when writing a commit message"
+confidence: 0.6
+domain: git
+source: repo-analysis
+source_repo: https://github.com/vedangdhuri/RoastRoom-Backend
+---
+
+# RoastRoom Backend Commit Length
+
+## Action
+
+Write moderate-length commit messages (~63 characters)
+
+## Evidence
+
+- Average commit message length: 63 chars
+- Based on 5 commits
+
+---
+id: RoastRoom-Backend-naming-files
+trigger: "when creating a new file"
+confidence: 0.8
+domain: code-style
+source: repo-analysis
+source_repo: https://github.com/vedangdhuri/RoastRoom-Backend
+---
+
+# RoastRoom Backend Naming Files
+
+## Action
+
+Use camelCase naming convention
+
+## Evidence
+
+- Analyzed file naming patterns in repository
+- Dominant pattern: camelCase
+
+---
+id: RoastRoom-Backend-import-relative
+trigger: "when importing modules"
+confidence: 0.75
+domain: code-style
+source: repo-analysis
+source_repo: https://github.com/vedangdhuri/RoastRoom-Backend
+---
+
+# RoastRoom Backend Import Relative
+
+## Action
+
+Use relative imports for project files
+
+## Evidence
+
+- Import analysis shows relative import pattern
+- Example: import { x } from '../lib/x'
+
+---
+id: RoastRoom-Backend-export-style
+trigger: "when exporting from a module"
+confidence: 0.7
+domain: code-style
+source: repo-analysis
+source_repo: https://github.com/vedangdhuri/RoastRoom-Backend
+---
+
+# RoastRoom Backend Export Style
+
+## Action
+
+Prefer named exports
+
+## Evidence
+
+- Export pattern analysis
+- Dominant style: named
+
+---
+id: RoastRoom-Backend-test-separate
+trigger: "when writing tests"
+confidence: 0.8
+domain: testing
+source: repo-analysis
+source_repo: https://github.com/vedangdhuri/RoastRoom-Backend
+---
+
+# RoastRoom Backend Test Separate
+
+## Action
+
+Place tests in the tests/ or __tests__/ directory, mirroring src structure
+
+## Evidence
+
+- Separate test directory pattern detected
+- Tests live in dedicated test folders
+
+---
+id: RoastRoom-Backend-workflow-feature-development-multiple-files
+trigger: "when doing feature development multiple files"
+confidence: 0.6
+domain: workflow
+source: repo-analysis
+source_repo: https://github.com/vedangdhuri/RoastRoom-Backend
+---
+
+# RoastRoom Backend Workflow Feature Development Multiple Files
+
+## Action
+
+Follow the feature-development-multiple-files workflow:
+1. Update or create relevant controller logic
+2. Modify or add socket event handling
+3. Update database configuration or models if needed
+4. Add or update routes to expose new endpoints
+5. Update seeding scripts to support new data requirements
+6. Update dependencies if new packages are required
+
+## Evidence
+
+- Workflow detected from commit patterns
+- Frequency: ~2x per month
+- Files: controllers/*.js, sockets/*.js, routes/*.js
+
+---
+id: RoastRoom-Backend-workflow-model-update
+trigger: "when doing model update"
+confidence: 0.6
+domain: workflow
+source: repo-analysis
+source_repo: https://github.com/vedangdhuri/RoastRoom-Backend
+---
+
+# RoastRoom Backend Workflow Model Update
+
+## Action
+
+Follow the model-update workflow:
+1. Update model files to add or change fields
+2. Optionally update related controllers or sockets to use new fields
+
+## Evidence
+
+- Workflow detected from commit patterns
+- Frequency: ~2x per month
+- Files: models/*.js
+
+---
+id: roastroom-backend-instinct-file-naming
+trigger: "When creating or renaming a file"
+confidence: 0.8
+domain: code-style
+source: repo-analysis
+source_repo: vedangdhuri/RoastRoom-Backend
+---
+
+# Roastroom Backend Instinct File Naming
+
+## Action
+
+Use camelCase for file names
+
+## Evidence
+
+- Pattern in namingConventions.files
+- Observed in src files
+
+---
+id: roastroom-backend-instinct-function-naming
+trigger: "When defining a function"
+confidence: 0.8
+domain: code-style
+source: repo-analysis
+source_repo: vedangdhuri/RoastRoom-Backend
+---
+
+# Roastroom Backend Instinct Function Naming
+
+## Action
+
+Use camelCase for function names
+
+## Evidence
+
+- Pattern in namingConventions.functions
+- Observed in controllers/*.js
+
+---
+id: roastroom-backend-instinct-class-naming
+trigger: "When defining a class"
+confidence: 0.8
+domain: code-style
+source: repo-analysis
+source_repo: vedangdhuri/RoastRoom-Backend
+---
+
+# Roastroom Backend Instinct Class Naming
+
+## Action
+
+Use PascalCase for class names
+
+## Evidence
+
+- Pattern in namingConventions.classes
+- Observed in models/*.js
+
+---
+id: roastroom-backend-instinct-constant-naming
+trigger: "When defining a constant"
+confidence: 0.8
+domain: code-style
+source: repo-analysis
+source_repo: vedangdhuri/RoastRoom-Backend
+---
+
+# Roastroom Backend Instinct Constant Naming
+
+## Action
+
+Use SCREAMING_SNAKE_CASE for constant names
+
+## Evidence
+
+- Pattern in namingConventions.constants
+- Observed in config/*.js
+
+---
+id: roastroom-backend-instinct-import-style
+trigger: "When importing modules"
+confidence: 0.8
+domain: code-style
+source: repo-analysis
+source_repo: vedangdhuri/RoastRoom-Backend
+---
+
+# Roastroom Backend Instinct Import Style
+
+## Action
+
+Use relative import paths
+
+## Evidence
+
+- Pattern in importStyle
+- Observed in controllers/*.js and routes/*.js
+
+---
+id: roastroom-backend-instinct-export-style
+trigger: "When exporting from a module"
+confidence: 0.8
+domain: code-style
+source: repo-analysis
+source_repo: vedangdhuri/RoastRoom-Backend
+---
+
+# Roastroom Backend Instinct Export Style
+
+## Action
+
+Use named exports
+
+## Evidence
+
+- Pattern in exportStyle
+- Observed in models/*.js
+
+---
+id: roastroom-backend-instinct-test-location
+trigger: "When writing tests"
+confidence: 0.7
+domain: testing
+source: repo-analysis
+source_repo: vedangdhuri/RoastRoom-Backend
+---
+
+# Roastroom Backend Instinct Test Location
+
+## Action
+
+Place test files in a separate directory from source files
+
+## Evidence
+
+- Pattern in architecture.folderStructure.testLocation
+- No test files in srcLayout
+
+---
+id: roastroom-backend-instinct-test-pattern
+trigger: "When writing tests for a module"
+confidence: 0.7
+domain: testing
+source: repo-analysis
+source_repo: vedangdhuri/RoastRoom-Backend
+---
+
+# Roastroom Backend Instinct Test Pattern
+
+## Action
+
+Mirror the source file structure in the test directory
+
+## Evidence
+
+- Pattern in architecture.folderStructure
+- Common in JavaScript projects with separate test folders
+
+---
+id: roastroom-backend-instinct-commit-format
+trigger: "When making a git commit"
+confidence: 0.9
+domain: git
+source: repo-analysis
+source_repo: vedangdhuri/RoastRoom-Backend
+---
+
+# Roastroom Backend Instinct Commit Format
+
+## Action
+
+Use conventional commit prefixes: feat, fix, chore
+
+## Evidence
+
+- Pattern in commits.prefixes
+- Seen in commit: 'feat: implement real-time spectator sockets and seat management'
+
+---
+id: roastroom-backend-instinct-commit-length
+trigger: "When writing a commit message"
+confidence: 0.7
+domain: git
+source: repo-analysis
+source_repo: vedangdhuri/RoastRoom-Backend
+---
+
+# Roastroom Backend Instinct Commit Length
+
+## Action
+
+Keep the commit message around 60 characters
+
+## Evidence
+
+- Pattern in commits.averageLength
+- Seen in commit examples
+
+---
+id: roastroom-backend-instinct-feature-workflow
+trigger: "When adding a significant backend feature affecting multiple layers"
+confidence: 0.9
+domain: workflow
+source: repo-analysis
+source_repo: vedangdhuri/RoastRoom-Backend
+---
+
+# Roastroom Backend Instinct Feature Workflow
+
+## Action
+
+Coordinate changes across controllers, sockets, routes, config, seeding scripts, and dependencies as per the workflow steps
+
+## Evidence
+
+- Workflow: feature-development-multiple-files
+- Seen in commits: 'feat: implement real-time spectator sockets and seat management'
+
+---
+id: roastroom-backend-instinct-model-update-workflow
+trigger: "When updating or extending data models for new requirements"
+confidence: 0.85
+domain: workflow
+source: repo-analysis
+source_repo: vedangdhuri/RoastRoom-Backend
+---
+
+# Roastroom Backend Instinct Model Update Workflow
+
+## Action
+
+Update model files and optionally update related controllers or sockets
+
+## Evidence
+
+- Workflow: model-update
+- Seen in commit: 'feat: update Room and MatchHistory models for spectator/voting data'
+
